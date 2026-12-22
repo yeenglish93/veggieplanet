@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veggie Planet 菜菜樂園 — 官方網站</title>
+ <style>
+  :root {
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --green-soft: #E8F5E9;
+    --red: #E53935;
+    --red-dark: #C62828;
+    --white: #FFFFFF;
+    --bg: #F8FAF8;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --radius: 20px;
+    --shadow: 0 12px 30px rgba(46, 125, 50, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating 3D Vegetable Background */
+  #veggie-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .veg-float {
+    position: absolute;
+    width: var(--size, 110px);
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    will-change: transform;
+    animation: vegDrift var(--dur, 12s) ease-in-out infinite alternate;
+    user-select: none;
+  }
+
+  @keyframes vegDrift {
+    from { transform: translate3d(0, calc(var(--parallax, 0px) - 10px), 0) rotate(var(--rot, -6deg)); }
+    to   { transform: translate3d(0, calc(var(--parallax, 0px) + 12px), 0) rotate(calc(var(--rot, -6deg) + 8deg)); }
+  }
+
+  @media (max-width: 768px) {
+    .veg-float {
+      opacity: 0.09;
+      width: calc(var(--size, 110px) * 0.72);
+    }
+  }
+
+  header, main, footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Sticky Navbar / Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--green);
+  }
+
+  .lang-btn {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover {
+    background: var(--green-dark);
+  }
+
+  /* Container & Section Headings */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section {
+    padding: 64px 0;
+    scroll-margin-top: 80px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 48px 0 36px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 16px;
+    color: #111827;
+  }
+
+  .hero h1 span {
+    color: var(--red);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #4B5563;
+    margin-bottom: 24px;
+    line-height: 1.65;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.2s, color 0.2s;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-red {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .btn-red:hover {
+    background: var(--red-dark);
+  }
+
+  .btn-green {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .btn-green:hover {
+    background: var(--green-dark);
+  }
+
+  .btn-outline {
+    background: var(--white);
+    color: var(--green);
+    border: 2px solid var(--green);
+  }
+
+  .btn-outline:hover {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .hero-card {
+    background: var(--white);
+    padding: 14px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 2px solid #E8F5E9;
+  }
+
+  .hero-card img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .hero-caption {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 800;
+    color: var(--green);
+    font-size: 1rem;
+  }
+
+  /* Mission Banner (Red Box, White Text) */
+  .mission-section {
+    padding: 12px 0 36px;
+  }
+
+  .mission-box {
+    background: var(--red);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(229, 57, 53, 0.22);
+    border: 3px solid var(--red-dark);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .mission-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .mission-box h2 {
+    font-size: 1.65rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .mission-box p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 760px;
+    margin: 0 auto;
+    opacity: 0.96;
+  }
+
+  /* Characters */
+  .char-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .char-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .thumb-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .thumb-btn:hover,
+  .thumb-btn.active {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+
+  .thumb-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #E5E7EB;
+    background: var(--white);
+  }
+
+  .thumb-btn.active .thumb-circle {
+    border-color: var(--red);
+  }
+
+  .thumb-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .thumb-name {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .char-display {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .char-sheet {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #fff;
+    display: block;
+  }
+
+  .char-info h3 {
+    font-size: 1.7rem;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .char-role {
+    color: var(--red);
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* 3D MV */
+  .mv-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    background: #000;
+  }
+
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .mv-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* Exhibition Impact Stats */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .kpi-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--green);
+  }
+
+  .kpi-card.red-top {
+    border-top-color: var(--red);
+  }
+
+  .kpi-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .kpi-card.red-top .kpi-num {
+    color: var(--red);
+  }
+
+  .kpi-label {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .bars-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .bar-row {
+    margin-bottom: 16px;
+  }
+
+  .bar-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .bar-track {
+    height: 12px;
+    background: #EEF2EE;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), #66BB6A);
+    border-radius: 999px;
+    transition: width 1.1s ease-out;
+  }
+
+  .bar-fill.red {
+    background: linear-gradient(90deg, var(--red), #EF5350);
+  }
+
+  /* 7-Day Challenge + Protein Boost */
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 28px;
+  }
+
+  .challenge-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid #DCEDC8;
+  }
+
+  .challenge-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .progress-pill {
+    background: var(--green);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  .day-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .day-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .day-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .day-item.done {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+
+  .day-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #F3F4F6;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .day-item.done .day-badge {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .celebrate-banner {
+    display: none;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #E8F5E9, #FFF8E1);
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--green-dark);
+    animation: popIn 0.4s ease;
+  }
+
+  .celebrate-banner.show {
+    display: block;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .protein-card {
+    background: linear-gradient(160deg, var(--green), var(--green-dark));
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+
+  .protein-card h3 {
+    font-size: 1.6rem;
+    margin: 10px 0;
+  }
+
+  .protein-card p {
+    opacity: 0.92;
+    margin-bottom: 24px;
+  }
+
+  .protein-btn {
+    background: var(--white);
+    color: var(--green-dark);
+    justify-content: center;
+  }
+
+  /* Nutrition Poster Card */
+  .poster-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .poster-thumb {
+    max-width: 720px;
+    margin: 14px auto 0;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 2px solid var(--green-soft);
+    position: relative;
+  }
+
+  .poster-thumb img {
+    width: 100%;
+    display: block;
+  }
+
+  .poster-hint {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(27, 94, 32, 0.88);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  /* Gallery Slider */
+  .slider-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    background: var(--white);
+    padding: 14px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .slider-viewport {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    aspect-ratio: 16 / 10;
+    background: #F3F4F6;
+    cursor: zoom-in;
+  }
+
+  .slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.35s ease;
+  }
+
+  .slider-slide {
+    min-width: 100%;
+    height: 100%;
+  }
+
+  .slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--green-dark);
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  .slider-btn:hover {
+    background: var(--green);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .slider-prev { left: 24px; }
+  .slider-next { right: 24px; }
+
+  .slider-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 0 6px;
+    gap: 12px;
+  }
+
+  .slider-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #D1D5DB;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .slider-dot.active {
+    background: var(--green);
+    transform: scale(1.25);
+  }
+
+  .slider-counter {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  }
+
+  .lb-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    background: var(--white);
+    color: #111;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Contact & Social Two-Column Section (Before Footer) */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contact-card h3 {
+    color: var(--green);
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+  }
+
+  .contact-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+
+  .social-btn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--green);
+    color: var(--green);
+    background: transparent;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+
+  .social-pill:hover,
+  .social-pill:active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  .social-pill.red {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .social-pill.red:hover,
+  .social-pill.red:active {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  /* Footer (Copyright Only) */
+  footer {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid,
+    .char-display,
+    .challenge-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .day-list {
+      grid-template-columns: 1fr;
+    }
+    .nav-links a {
+      display: none;
+    }
+    .mission-box {
+      padding: 24px 20px;
+    }
+  }
+</style></head>
+<body>
+
+  <!-- Floating 3D Vegetable Background -->
+  <div id="veggie-bg" aria-hidden="true">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (18).png" style="top:8%;left:3%;--size:95px;--rot:-8deg;--dur:11s" data-speed="0.06" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (17).png" style="top:18%;right:4%;--size:105px;--rot:6deg;--dur:13s" data-speed="0.09" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (16).png" style="top:34%;left:2%;--size:100px;--rot:-12deg;--dur:10s" data-speed="0.07" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (15).png" style="top:46%;right:3%;--size:96px;--rot:10deg;--dur:14s" data-speed="0.05" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (14).png" style="top:60%;left:5%;--size:110px;--rot:-5deg;--dur:12s" data-speed="0.08" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (11).png" style="top:72%;right:4%;--size:95px;--rot:7deg;--dur:11s" data-speed="0.06" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (12).png" style="top:84%;left:3%;--size:102px;--rot:-9deg;--dur:15s" data-speed="0.07" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (13).png" style="top:28%;right:14%;--size:82px;--rot:12deg;--dur:12s" data-speed="0.04" alt="">
+    <img class="veg-float" src="veggie/星空蔬菜宇宙中飞翔的3D角色 (10).png" style="top:68%;left:14%;--size:88px;--rot:-6deg;--dur:13s" data-speed="0.05" alt="">
+  </div>
+
+ <!-- Navbar / Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="pic/logo.png" alt="Veggie Planet Logo">
+        <span data-zh="菜菜樂園 Veggie Planet" data-en="Veggie Planet">菜菜樂園 Veggie Planet</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#mission" data-zh="創作初衷" data-en="Mission">創作初衷</a>
+        <a href="#characters" data-zh="角色介紹" data-en="Characters">角色介紹</a>
+        <a href="#mv" data-zh="3D MV" data-en="3D MV">3D MV</a>
+        <a href="#impact" data-zh="展覽成果" data-en="Impact">展覽成果</a>
+        <a href="#challenge" data-zh="7天挑戰" data-en="7-Day Challenge">7天挑戰</a>
+        <a href="#gallery" data-zh="展場花絮" data-en="Gallery">展場花絮</a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-zh="慈濟大學 112 級畢業製作展" data-en="TCU Capstone Exhibition">慈濟大學 112 級畢業製作展</span>
+          <h1 data-zh="一天一餐，<span>菜菜樂園</span>陪你輕鬆開啟蔬食生活！" data-en="One Meal a Day, Start Your Veggie Journey with <span>Veggie Planet</span>!">
+            一天一餐，<span>菜菜樂園</span>陪你輕鬆開啟蔬食生活！
+          </h1>
+          <p data-zh="由原創番茄男孩 Tommy 淘米（諧音 To Me）帶領大家透過可愛角色、3D 動畫 MV、豆類營養遊戲與七天蔬食挑戰，零壓力體驗健康美味的植物性飲食。" data-en="Led by Tommy (Tomato + 'To Me'), Veggie Planet makes plant-based eating fun, stress-free, and accessible through original characters, a 3D MV, nutrition games, and a 7-Day Veggie Challenge.">
+            由原創番茄男孩 Tommy 淘米（諧音 To Me）帶領大家透過可愛角色、3D 動畫 MV、豆類營養遊戲與七天蔬食挑戰，零壓力體驗健康美味的植物性飲食。
+          </p>
+          <div class="btn-row">
+            <a href="#challenge" class="btn btn-green" data-zh="開始 7 天挑戰" data-en="Start 7-Day Challenge">開始 7 天挑戰</a>
+            <a href="https://yeenglish93.github.io/proteinboost/" target="_blank" rel="noopener noreferrer" class="btn btn-red" data-zh="玩 Protein Boost" data-en="Play Protein Boost">玩 Protein Boost</a>
+            <a href="https://youtu.be/CGa0YFeLfck?si=oLV4WIk9EEO2Kijo" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-zh="觀看 3D MV" data-en="Watch 3D MV">觀看 3D MV</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="pic/o.png" alt="Veggie Planet 菜菜樂園">
+          <div class="hero-caption" data-zh="一起來認識 Tommy 的朋友們吧！" data-en="Let's meet Tommy and friends!">一起來認識 Tommy 的朋友們吧！</div>
+        </div>
+      </div>
+    </section>
+
+
+  <!-- Mission Banner -->
+    <section class="mission-section" id="mission">
+      <div class="container">
+        <div class="mission-box">
+          <span class="mission-badge" data-zh="OUR MISSION 創作初衷" data-en="OUR MISSION">OUR MISSION 創作初衷</span>
+          <h2 data-zh="為什麼我想創作《菜菜樂園》？" data-en="Why I Created Veggie Planet">為什麼我想創作《菜菜樂園》？</h2>
+          <p data-zh="我吃素九年了，疫情期間曾一起推廣素食，卻發現光靠「說教」的效果其實很有限。因此，我決定打造《菜菜樂園 Veggie Planet》——用可愛療癒的角色與互動體驗取代嚴肅說教，希望讓吃素變得沒有壓力。除了照顧健康，也能以保護環境的方式，輕鬆陪伴大家走入蔬食世界！" data-en="Having been vegetarian for 9 years, I joined efforts to promote plant-based eating during the pandemic—only to realize that lecturing alone has limited impact. That is why I created Veggie Planet: replacing strict rules with cute characters and fun experiences. My goal is to make veggie living stress-free, caring for both our health and the planet as we walk together into the plant-based world!">
+            我吃素九年了，疫情期間曾一起推廣素食，卻發現光靠「說教」的效果其實很有限。因此，我決定打造《菜菜樂園 Veggie Planet》——用可愛療癒的角色與互動體驗取代嚴肅說教，希望讓吃素變得沒有壓力。除了照顧健康，也能以保護環境的方式，輕鬆陪伴大家走入蔬食世界！
+          </p>
+        </div>
+      </div>
+    </section>
+	
+
+  <!-- Characters -->
+    <section id="characters">
+      <div class="container">
+        <h2 class="section-title" data-zh="認識菜菜樂園角色" data-en="Meet the Veggie Planet Crew">認識菜菜樂園角色</h2>
+        <p class="section-sub" data-zh="點擊下方圓形大頭照，查看每位角色的介紹與專屬場景！" data-en="Click any circular thumbnail below to see each character's bio and scene.">點擊下方圓形大頭照，查看每位角色的介紹與專屬場景！</p>
+
+        <div class="char-card">
+          <div class="char-thumbs" id="charThumbs"></div>
+          <div class="char-display">
+            <img id="charSheet" class="char-sheet" src="pic/Tommy 2.png" alt="Tommy 淘米">
+            <div class="char-info">
+              <h3 id="charName">Tommy 淘米</h3>
+              <span class="char-role" id="charRole">甜美又愛玩的番茄男孩</span>
+              <p id="charDesc">名字結合 Tomato 與 To Me，提醒大家多傾聽自己、愛護身心，用可愛療癒的方式陪你輕鬆嘗試蔬食。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+	<!-- 3D MV -->
+    <section id="mv">
+      <div class="container">
+        <h2 class="section-title" data-zh="原創 3D 動畫 MV" data-en="Original 3D Music Video">原創 3D 動畫 MV</h2>
+        <p class="section-sub" data-zh="跟著 Tommy 和好朋友一起唱唱跳跳，進入充滿活力的菜菜宇宙！" data-en="Sing and dance along with Tommy and friends in the Veggie Planet universe!">跟著 Tommy 和好朋友一起唱唱跳跳，進入充滿活力的菜菜宇宙！</p>
+        <div class="mv-card">
+          <a href="https://www.youtube.com/watch?v=CGa0YFeLfck" target="_blank" rel="noopener noreferrer" class="video-wrap" style="display:block;text-decoration:none;">
+            <img
+              src="https://img.youtube.com/vi/CGa0YFeLfck/hqdefault.jpg"
+              alt="Tommy 3D MV Thumbnail"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,0.22);display:flex;align-items:center;justify-content:center;">
+              <div style="width:76px;height:54px;border-radius:14px;background:#FF0000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+                <div style="width:0;height:0;border-style:solid;border-width:12px 0 12px 22px;border-color:transparent transparent transparent #FFFFFF;margin-left:5px;"></div>
+              </div>
+            </div>
+          </a>
+          <a href="https://youtu.be/CGa0YFeLfck?si=oLV4WIk9EEO2Kijo" target="_blank" rel="noopener noreferrer" class="btn btn-red" data-zh="前往 YouTube 觀看完整 MV ↗" data-en="Watch Full MV on YouTube ↗">前往 YouTube 觀看完整 MV ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibition Impact -->
+    <section id="impact">
+      <div class="container">
+        <h2 class="section-title" data-zh="畢業展參觀回饋成果" data-en="Exhibition Visitor Impact">畢業展參觀回饋成果</h2>
+        <p class="section-sub" data-zh="統計自 2026 年 12 月 8–11 日《菜菜樂園》畢業製作展共 122 份有效回饋。" data-en="Collected from 122 visitor feedback responses during the Dec 8–11, 2026 capstone exhibition.">統計自 2026 年 12 月 8–11 日《菜菜樂園》畢業製作展共 122 份有效回饋。</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num count-up" data-target="122" data-decimals="0">0</div>
+            <div class="kpi-label" data-zh="有效回饋份數" data-en="Feedback Responses">有效回饋份數</div>
+          </div>
+          <div class="kpi-card red-top">
+            <div class="kpi-num"><span class="count-up" data-target="4.64" data-decimals="2">0</span></div>
+            <div class="kpi-label" data-zh="平均滿意度（滿分 5）" data-en="Avg. Rating (out of 5)">平均滿意度（滿分 5）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num"><span class="count-up" data-target="93.4" data-decimals="1">0</span>%</div>
+            <div class="kpi-label" data-zh="4–5 星高滿意度" data-en="4–5 Star Satisfaction">4–5 星高滿意度</div>
+          </div>
+          <div class="kpi-card red-top">
+            <div class="kpi-num"><span class="count-up" data-target="76.2" data-decimals="1">0</span>%</div>
+            <div class="kpi-label" data-zh="最愛豆類分一分桌遊" data-en="Loved Bean Master Game">最愛豆類分一分桌遊</div>
+          </div>
+        </div>
+
+        <div class="bars-card">
+          <div class="bar-row">
+            <div class="bar-head">
+              <span data-zh="豆類分一分桌遊 / Bean Master" data-en="Bean Master Sorting Game">豆類分一分桌遊 / Bean Master</span>
+              <span>93 (76.2%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="76.2"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head">
+              <span data-zh="Tommy 3D 原創音樂影片" data-en="Tommy 3D Music Video">Tommy 3D 原創音樂影片</span>
+              <span>47 (38.5%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill red" data-width="38.5"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head">
+              <span data-zh="主題海報 / Posters" data-en="Story & Nutrition Posters">主題海報 / Posters</span>
+              <span>37 (30.3%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="30.3"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head">
+              <span data-zh="Protein Boost 蛋白補一補遊戲" data-en="Protein Boost Web Game">Protein Boost 蛋白補一補遊戲</span>
+              <span>30 (24.6%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill red" data-width="24.6"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head">
+              <span data-zh="社群媒體與 LINE 貼圖" data-en="Social Media & LINE Stickers">社群媒體與 LINE 貼圖</span>
+              <span>12 (9.8%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="9.8"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Day Challenge & Protein Boost -->
+    <section id="challenge">
+      <div class="container">
+        <div class="challenge-grid">
+          <div class="challenge-card">
+            <div class="challenge-head">
+              <div>
+                <span class="badge" data-zh="每天一餐，零壓力開始" data-en="1 Meal a Day, Zero Pressure">每天一餐，零壓力開始</span>
+                <h2 style="font-size:1.7rem;color:#111827;" data-zh="7 天蔬食挑戰" data-en="7-Day Veggie Challenge">7 天蔬食挑戰</h2>
+              </div>
+              <span class="progress-pill" id="progressPill">0 / 7 已完成</span>
+            </div>
+
+            <div class="day-list" id="dayList">
+              <div class="day-item"><span class="day-badge">D1</span><span data-zh="早餐來一杯香濃無糖豆漿" data-en="Enjoy a cup of soy milk for breakfast">早餐來一杯香濃無糖豆漿</span></div>
+              <div class="day-item"><span class="day-badge">D2</span><span data-zh="午餐多加一份深綠色蔬菜" data-en="Add a serving of dark leafy greens">午餐多加一份深綠色蔬菜</span></div>
+              <div class="day-item"><span class="day-badge">D3</span><span data-zh="挑戰一餐無肉蔬食便當" data-en="Try one meat-free bento meal">挑戰一餐無肉蔬食便當</span></div>
+              <div class="day-item"><span class="day-badge">D4</span><span data-zh="認識四種豆類營養分類" data-en="Learn the 4 bean nutrition categories">認識四種豆類營養分類</span></div>
+              <div class="day-item"><span class="day-badge">D5</span><span data-zh="點心換成一個拳頭大的水果" data-en="Swap a snack for fist-sized fruit">點心換成一個拳頭大的水果</span></div>
+              <div class="day-item"><span class="day-badge">D6</span><span data-zh="搭配紅豆＋糙米吃出完全蛋白" data-en="Pair beans + brown rice for complete protein">搭配紅豆＋糙米吃出完全蛋白</span></div>
+              <div class="day-item"><span class="day-badge">D7</span><span data-zh="完整達成一天三餐清爽蔬食" data-en="Complete a full day of plant-based meals">完整達成一天三餐清爽蔬食</span></div>
+            </div>
+
+            <div class="celebrate-banner" id="celebrateBanner" data-zh="🎉 恭喜你做到了！你已經完成 7 天蔬食挑戰，全素的旅程正式開始！🌱" data-en="🎉 Congratulations! You completed the 7-Day Veggie Challenge — your plant-based journey officially begins! 🌱">
+              🎉 恭喜你做到了！你已經完成 7 天蔬食挑戰，全素的旅程正式開始！🌱
+            </div>
+          </div>
+
+          <div class="protein-card">
+            <div>
+              <div style="font-size:2.4rem;">💪</div>
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" data-zh="互動網頁遊戲" data-en="Interactive Web Game">互動網頁遊戲</span>
+              <h3 data-zh="Protein Boost 蛋白補一補" data-en="Protein Boost">Protein Boost 蛋白補一補</h3>
+              <p data-zh="擔心吃素蛋白質不夠嗎？快來挑戰互動小遊戲，輕鬆學會如何搭配豆類與植物性蛋白！" data-en="Worried about protein on a veggie diet? Play our interactive game to master plant-based protein pairing!">擔心吃素蛋白質不夠嗎？快來挑戰互動小遊戲，輕鬆學會如何搭配豆類與植物性蛋白！</p>
+            </div>
+            <a href="https://yeenglish93.github.io/proteinboost/" target="_blank" rel="noopener noreferrer" class="btn protein-btn" data-zh="立即開啟 Protein Boost →" data-en="Launch Protein Boost →">立即開啟 Protein Boost →</a>
+          </div>
+        </div>
+
+     <!-- Nutrition Guide Poster -->
+        <div class="poster-card">
+          <h3 style="color:var(--green);font-size:1.5rem;" data-zh="🥗 蔬食營養懶人包（211 餐盤 &amp; 豆豆秘方）" data-en="🥗 Plant-Based Nutrition Guide (211 Plate &amp; Bean Power)">🥗 蔬食營養懶人包（211 餐盤 &amp; 豆豆秘方）</h3>
+          <div class="poster-thumb" data-lightbox="pic/s.png">
+            <img src="pic/s.png" alt="蔬食營養懶人包海報">
+            <span class="poster-hint" data-zh="點擊放大查看" data-en="Click to enlarge">點擊放大查看</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <!-- Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title" data-zh="展場花絮 Gallery" data-en="Exhibition Gallery">展場花絮 Gallery</h2>
+        <p class="section-sub" data-zh="當天吸引許多師生前來看展，熱情參與並挑戰豆類分一分《Bean Master》互動遊戲！點擊左右箭頭切換照片，點擊照片可放大檢視。" data-en="Many teachers and students visited the booth and had a blast playing Bean Master! Use the arrows to slide through photos, or click to enlarge.">
+          當天吸引許多師生前來看展，熱情參與並挑戰豆類分一分《Bean Master》互動遊戲！點擊左右箭頭切換照片，點擊照片可放大檢視。
+        </p>
+
+        <div class="slider-wrap">
+          <button class="slider-btn slider-prev" id="sliderPrev" type="button" aria-label="Previous">&#8249;</button>
+          <button class="slider-btn slider-next" id="sliderNext" type="button" aria-label="Next">&#8250;</button>
+
+          <div class="slider-viewport" id="sliderViewport">
+            <div class="slider-track" id="sliderTrack">
+              <div class="slider-slide"><img src="pic/1.jpeg" alt="Exhibition 1"></div>
+              <div class="slider-slide"><img src="pic/2.jpeg" alt="Exhibition 2"></div>
+              <div class="slider-slide"><img src="pic/3.jpeg" alt="Exhibition 3"></div>
+              <div class="slider-slide"><img src="pic/4.jpeg" alt="Exhibition 4"></div>
+              <div class="slider-slide"><img src="pic/5.jpeg" alt="Exhibition 5"></div>
+              <div class="slider-slide"><img src="pic/6.jpeg" alt="Exhibition 6"></div>
+            </div>
+          </div>
+
+          <div class="slider-footer">
+            <span class="slider-counter" id="sliderCounter">1 / 6</span>
+            <div class="slider-dots" id="sliderDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Before Footer: Two-Column Follow Us & Collaborate -->
+  <section id="contact" style="padding-top: 24px;">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left Column: Follow Us -->
+        <div class="contact-card">
+          <div>
+            <h3 data-zh="追蹤我們 Follow Us" data-en="Follow Us">追蹤我們 Follow Us</h3>
+            <p data-zh="歡迎追蹤菜菜樂園的最新動態、短影音與可愛原創貼圖！" data-en="Follow Veggie Planet for our latest updates, short videos, and original LINE stickers!">
+              歡迎追蹤菜菜樂園的最新動態、短影音與可愛原創貼圖！
+            </p>
+          </div>
+          <div class="social-btn-list">
+            <a class="social-pill" href="https://www.instagram.com/veggieplanet_love/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-pill" href="https://www.tiktok.com/@elizabeth.wong38?_r=1&_t=ZS-9C1nTREoh2y" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a class="social-pill" href="https://store.line.me/stickershop/product/36528949/en?utm_source=gnsh_stickerDetail" target="_blank" rel="noopener noreferrer">LINE Stickers</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Email Us / Sponsor & Collaborator -->
+        <div class="contact-card">
+          <div>
+            <h3 data-zh="合作與贊助聯絡 Email Us" data-en="Email Us for Collaboration">合作與贊助聯絡 Email Us</h3>
+            <p data-zh="我們正在尋找未來的贊助商與合作夥伴，一起推動《菜菜樂園》的後續發展！歡迎來信聯繫我們。" data-en="We are looking for sponsors and collaborators for our future development. Please email us!">
+              我們正在尋找未來的贊助商與合作夥伴，一起推動《菜菜樂園》的後續發展！歡迎來信聯繫我們。
+            </p>
+          </div>
+          <div class="social-btn-list">
+            <a class="social-pill red" href="mailto:veggieplanet26@gmail.com">veggieplanet26@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Copyright Only) -->
+  <footer>
+    <p style="font-size:0.9rem;opacity:0.9;">© 2026 Elizabeth Wong</p>
+  </footer>  
+
+  <script>
+    // 1. Language Toggle & Characters
+    let lang = "zh";
+    const characters = [
+      {
+        nameZh: "Tommy 淘米",
+        nameEn: "Tommy",
+        roleZh: "甜美又愛玩的番茄男孩",
+        roleEn: "Sweet & Playful Tomato Boy",
+        descZh: "名字結合 Tomato 與 To Me，提醒大家多傾聽自己、愛護身心，用可愛療癒的方式陪你輕鬆嘗試蔬食。",
+        descEn: "A pun on Tomato and 'To Me,' reminding you to listen to yourself and enjoy plant-based living stress-free.",
+        thumb: "pic/tommy.png",
+        img: "pic/Tommy 2.png"
+      },
+      {
+        nameZh: "Brandon 布朗",
+        nameEn: "Brandon",
+        roleZh: "充滿智慧的花椰菜導師",
+        roleEn: "Wise Broccoli Mentor",
+        descZh: "富含膳食纖維與綠色能量，最擅長用溫柔聰明的小知識，帶你認識均衡的 211 餐盤與豆類營養。",
+        descEn: "Rich in fiber and green power, Brandon shares smart, friendly tips on balanced meals and bean nutrition.",
+        thumb: "pic/Brandon.jpeg",
+        img: "pic/Brandon 2.png"
+      },
+      {
+        nameZh: "Charlie 查理",
+        nameEn: "Charlie",
+        roleZh: "活力滿滿的健身紅蘿蔔",
+        roleEn: "High-Energy Gym Carrot",
+        descZh: "滿滿維生素與正能量，證明吃素一樣能擁有超強體力、肌肉與好精神！",
+        descEn: "Packed with vitamins and positivity, Charlie proves plant-based eating fuels strength and stamina!",
+        thumb: "pic/Charlie.jpeg",
+        img: "pic/Charlie’s 2.png"
+      },
+      {
+        nameZh: "Kimberly 金伯利",
+        nameEn: "Kimberly",
+        roleZh: "溫暖療癒的蘑菇女孩",
+        roleEn: "Warm & Cozy Mushroom Girl",
+        descZh: "擁有豐富植物性蛋白與溫柔笑容，喜歡把簡單的蔬食變成讓人感到幸福的日常料理。",
+        descEn: "Rich in protein and warmth, Kimberly turns everyday veggie meals into cozy, happy moments.",
+        thumb: "pic/Kimberly.jpeg",
+        img: "pic/Kimberry 2.png"
+      }
+    ];
+
+    let activeChar = 0;
+    const charThumbs = document.getElementById("charThumbs");
+    const charSheet = document.getElementById("charSheet");
+    const charName = document.getElementById("charName");
+    const charRole = document.getElementById("charRole");
+    const charDesc = document.getElementById("charDesc");
+
+    function renderCharacters() {
+      if (!charThumbs || !charSheet) return;
+      charThumbs.innerHTML = "";
+      characters.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb-btn" + (idx === activeChar ? " active" : "");
+        btn.innerHTML = `
+          <div class="thumb-circle"><img src="${c.thumb}" alt="${c.nameZh}"></div>
+          <span class="thumb-name">${lang === "zh" ? c.nameZh : c.nameEn}</span>
+        `;
+        btn.addEventListener("click", () => {
+          activeChar = idx;
+          renderCharacters();
+        });
+        charThumbs.appendChild(btn);
+      });
+      const current = characters[activeChar];
+      charSheet.src = current.img;
+      charSheet.alt = lang === "zh" ? current.nameZh : current.nameEn;
+      if (charName) charName.textContent = lang === "zh" ? current.nameZh : current.nameEn;
+      if (charRole) charRole.textContent = lang === "zh" ? current.roleZh : current.roleEn;
+      if (charDesc) charDesc.textContent = lang === "zh" ? current.descZh : current.descEn;
+    }
+
+    function applyLang() {
+      document.querySelectorAll("[data-zh]").forEach(el => {
+        const val = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+        if (!val) return;
+        if (val.includes("<")) el.innerHTML = val;
+        else el.textContent = val;
+      });
+      const langToggle = document.getElementById("langToggle");
+      if (langToggle) langToggle.textContent = lang === "zh" ? "EN / 中" : "中 / EN";
+      renderCharacters();
+      updateChallengeUI();
+    }
+
+    const langToggleBtn = document.getElementById("langToggle");
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener("click", () => {
+        lang = lang === "zh" ? "en" : "zh";
+        applyLang();
+      });
+    }
+
+    // 2. 7-Day Veggie Challenge
+    const dayItems = Array.from(document.querySelectorAll(".day-item"));
+    const progressPill = document.getElementById("progressPill");
+    const celebrateBanner = document.getElementById("celebrateBanner");
+
+    function updateChallengeUI() {
+      if (!progressPill) return;
+      const done = dayItems.filter(el => el.classList.contains("done")).length;
+      progressPill.textContent = lang === "zh" ? `${done} / 7 已完成` : `${done} / 7 Done`;
+      if (celebrateBanner) celebrateBanner.classList.toggle("show", done === 7);
+    }
+
+    dayItems.forEach(item => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("done");
+        updateChallengeUI();
+      });
+    });
+
+    // 3. Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbClose = document.getElementById("lbClose");
+
+    document.querySelectorAll("[data-lightbox]").forEach(el => {
+      el.addEventListener("click", () => {
+        if (!lightbox || !lbImg) return;
+        lbImg.src = el.getAttribute("data-lightbox");
+        lightbox.classList.add("open");
+      });
+    });
+    function closeLightbox() {
+      if (lightbox) lightbox.classList.remove("open");
+    }
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener("click", e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // 4. Scroll-Triggered Animated Stats
+    let statsPlayed = false;
+    const impactSection = document.getElementById("impact");
+    if (impactSection) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !statsPlayed) {
+          statsPlayed = true;
+          document.querySelectorAll(".count-up").forEach(el => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || "0", 10);
+            const duration = 1200;
+            const start = performance.now();
+            function tick(now) {
+              const p = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = (target * eased).toFixed(decimals);
+              if (p < 1) requestAnimationFrame(tick);
+              else el.textContent = target.toFixed(decimals);
+            }
+            requestAnimationFrame(tick);
+          });
+          document.querySelectorAll(".bar-fill").forEach(bar => {
+            bar.style.width = bar.dataset.width + "%";
+          });
+        }
+      }, { threshold: 0.25 });
+      observer.observe(impactSection);
+    }
+
+    // 5. Background Vegetable Parallax
+    const vegEls = Array.from(document.querySelectorAll(".veg-float"));
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          vegEls.forEach(el => {
+            const speed = parseFloat(el.dataset.speed || "0.05");
+            el.style.setProperty("--parallax", `${(y * speed).toFixed(1)}px`);
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // 6. Gallery Slider
+    const sliderTrack = document.getElementById("sliderTrack");
+    const sliderSlides = Array.from(document.querySelectorAll(".slider-slide img"));
+    const sliderDots = document.getElementById("sliderDots");
+    const sliderCounter = document.getElementById("sliderCounter");
+    const sliderPrev = document.getElementById("sliderPrev");
+    const sliderNext = document.getElementById("sliderNext");
+    const sliderViewport = document.getElementById("sliderViewport");
+    let slideIndex = 0;
+
+    if (sliderTrack && sliderSlides.length > 0 && sliderDots && sliderCounter) {
+      sliderDots.innerHTML = "";
+      sliderSlides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slider-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(idx);
+        });
+        sliderDots.appendChild(dot);
+      });
+
+      function goToSlide(idx) {
+        slideIndex = (idx + sliderSlides.length) % sliderSlides.length;
+        sliderTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+        sliderCounter.textContent = `${slideIndex + 1} / ${sliderSlides.length}`;
+        Array.from(sliderDots.children).forEach((d, i) => {
+          d.classList.toggle("active", i === slideIndex);
+        });
+      }
+
+      if (sliderPrev) {
+        sliderPrev.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(slideIndex - 1);
+        });
+      }
+      if (sliderNext) {
+        sliderNext.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(slideIndex + 1);
+        });
+      }
+      if (sliderViewport) {
+        sliderViewport.addEventListener("click", () => {
+          if (!lightbox || !lbImg) return;
+          lbImg.src = sliderSlides[slideIndex].src;
+          lightbox.classList.add("open");
+        });
+      }
+    }
+
+    // 初始化語言與角色
+    applyLang();
+  </script>
+</body>
+</html>
